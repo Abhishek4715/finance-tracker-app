@@ -5,6 +5,7 @@ import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import type { RegisterInput } from "../schemas/auth.schema";
 import type { LoginInput } from "../schemas/auth.schema";
+import { processSchema } from "zod/v4/core";
 
 
 // Create User Account
@@ -67,4 +68,25 @@ export async function loginController(req: Request, res: Response) {
     maxAge: 15 * 60 * 1000,
   });
   res.status(200).json(user);
+}
+
+// Me Controller
+export async function meController(req: Request, res: Response) {
+  const user = prisma.user.findUnique({
+    where: {id: req.user.id},
+    select: { id: true, email: true, role: true, createdAt: true}
+  });
+
+  if(!user) res.status(401).json({error: "Not authenticated"});
+  res.status(200).json(user);
+};
+
+// Logout Controller
+export async function logoutController(req: Request, res: Response) {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax"
+  });
+  res.status(204).json({msg: "User Logout"}); 
 }
