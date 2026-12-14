@@ -1,14 +1,16 @@
 import express from "express";
-import { fakeAuth } from "./middlewares/fakeAuth";
+import { auth } from "./middlewares/auth";
 import { transactionRouter } from "./routes/transaction.routes";
 import { categoryRouter } from "./routes/category.routes";
 import authRouter from "./routes/auth.routes";
+import cookieParser from "cookie-parser";
 
 const app = express();
 
 app.use(express.json());
-app.use("/api/transactions", fakeAuth, transactionRouter);
-app.use("/api/categories", fakeAuth, categoryRouter)
+app.use(cookieParser());
+app.use("/api/transactions", auth, transactionRouter);
+app.use("/api/categories", auth, categoryRouter)
 app.use("/api/auth", authRouter)
 
 app.get('/', (req, res) => {
