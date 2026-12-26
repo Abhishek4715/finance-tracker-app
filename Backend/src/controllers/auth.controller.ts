@@ -5,12 +5,11 @@ import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import type { RegisterInput } from "../schemas/auth.schema";
 import type { LoginInput } from "../schemas/auth.schema";
-import { processSchema } from "zod/v4/core";
+import { ConflictError, UnauthorizedError } from "../errors";
 
 
 // Create User Account
 // Service
-export class ConflictError extends Error {}
 
 export async function registerService({ email, password }: RegisterInput) {
   const passwordHash = await argon2.hash(password);
@@ -37,7 +36,6 @@ export async function registerController(req: Request, res: Response) {
 
 // Login User
 
-export class UnauthorizedError extends Error {}
 
 // Fake Hash used when user doesn't exist
 const DUMMY_HASH = await argon2.hash("dummy-password-for-timing");

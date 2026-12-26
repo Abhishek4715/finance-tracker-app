@@ -1,3 +1,4 @@
+import { NotFoundError } from "../errors";
 import type { Request, Response } from "express";
 import { prisma } from "../../prisma/lib/prisma";
 import type { createInput, updateInput } from "../types/transaction";
@@ -33,7 +34,7 @@ export async function findOneTransactionService(id: string, userId: string) {
     const transaction = await prisma.transaction.findFirst({
         where: { id, userId }
     })
-    if (!transaction) throw new Error("Can not found the transaction");
+    if (!transaction) throw new NotFoundError("Can not found the transaction");
     return transaction;
 }
 
@@ -55,7 +56,7 @@ export async function createTransactionService(userId: string, data: createInput
     const category = await prisma.category.findFirst({
         where: { id: data.categoryId, userId }
     })
-    if (!category) throw new Error("Category Not found");
+    if (!category) throw new NotFoundError("Category Not found");
     return prisma.transaction.create({ data: { ...data, userId } });
 }
 
@@ -73,7 +74,7 @@ export async function updateTransactionService(id: string, userId: string, data:
     const user = await prisma.transaction.findFirst({
         where: { id, userId }
     })
-    if (!user) throw new Error("No Transaction exist");
+    if (!user) throw new NotFoundError("No Transaction exist");
     return prisma.transaction.update({
         where: { id, userId },
         data
@@ -100,7 +101,7 @@ export async function deleteTransactionService(id: string, userId: string) {
     const transaction = await prisma.transaction.findFirst({
         where: { id, userId }
     })
-    if (!transaction) throw new Error("Transaction doesn't exist");
+    if (!transaction) throw new NotFoundError("Transaction doesn't exist");
     return prisma.transaction.delete({
         where: { id, userId }
     })

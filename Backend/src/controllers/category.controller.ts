@@ -1,3 +1,4 @@
+import { NotFoundError } from "../errors";
 import { response, type Request, type Response } from "express";
 import { prisma } from "../../prisma/lib/prisma";
 import type { createInput, updateInput } from "../types/category";
@@ -34,7 +35,7 @@ export async function findOneCategoryService(id: string, userId: string) {
     const category = await prisma.category.findFirst({
         where: { id, userId }
     });
-    if (!category) throw new Error("Can not found the category");
+    if (!category) throw new NotFoundError("Can not found the category");
     return category;
 }
 
@@ -68,7 +69,7 @@ export async function updateCategoryService(id: string, userId: string, data: up
     const category = await prisma.category.findFirst({
         where: { id, userId }
     })
-    if(!category) throw new Error("No Category Exist");
+    if(!category) throw new NotFoundError("No Category Exist");
     return prisma.category.update({
         where: {id, userId},
         data
@@ -97,7 +98,7 @@ export async function deleteCategoryService(id: string, userId: string) {
     const category = await prisma.category.findFirst({
         where: {id, userId}
     })
-    if(!category) throw new Error("Category doesn't exist");
+    if(!category) throw new NotFoundError("Category doesn't exist");
     return prisma.category.delete({
         where: {id, userId}
     })
