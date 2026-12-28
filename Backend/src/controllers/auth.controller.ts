@@ -70,12 +70,12 @@ export async function loginController(req: Request, res: Response) {
 
 // Me Controller
 export async function meController(req: Request, res: Response) {
-  const user = prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: {id: req.user.id},
     select: { id: true, email: true, role: true, createdAt: true}
   });
 
-  if(!user) res.status(401).json({error: "Not authenticated"});
+  if(!user) return res.status(401).json({error: "Not authenticated"});
   res.status(200).json(user);
 };
 
@@ -86,5 +86,5 @@ export async function logoutController(req: Request, res: Response) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax"
   });
-  res.status(204).json({msg: "User Logout"}); 
+  res.status(204).end();
 }

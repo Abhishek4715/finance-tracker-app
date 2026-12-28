@@ -13,7 +13,7 @@ export function listUsersService(take = 20, skip = 0) {
 
 // ---------- controller ----------
 export async function listUsersController(req: Request, res: Response) {
-  const take = Number(req.query.take) || 20;
-  const skip = Number(req.query.skip) || 0;
+  const take = Math.max(1, Math.min(Math.floor(Number(req.query.take)) || 20, 100));
+  const skip = Math.max(0, Math.floor(Number(req.query.skip)) || 0);
   res.status(200).json(await listUsersService(take, skip));
 }
