@@ -41,7 +41,6 @@
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "esModuleInterop": true,
     "ignoreDeprecations": "6.0"
   }
 }
